@@ -19,7 +19,7 @@
 
 ## Verification
 
-- Verified: <!-- What you ran and what it showed. -->
+- Verified: <!-- What you ran and what it showed, e.g. `make format lint test test-ios build`. -->
 - Not verified: <!-- What you did not run or could not confirm, and why. "None" if all checked. -->
 
 ## Follow-ups
