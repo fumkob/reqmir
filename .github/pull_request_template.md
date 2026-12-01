@@ -1,15 +1,27 @@
-## Background
+<!-- One or two sentences: what this PR does and why. Reviewers read this first. -->
 
-<!-- Why this change is needed. -->
+## Why
 
-## Changes
+<!-- The problem or goal. Link the plan or issue if there is one. -->
 
-<!-- What changed, at a level a reviewer can follow without reading every line of the diff. -->
+## What changed
 
-## Verified
+<!-- Group by intent, not by file. The diff already lists the files. -->
 
-<!-- What you ran and what it showed (e.g. `make build test test-ios lint format-check`). -->
+## Review focus
 
-## Not verified
+<!-- Where to start reading, and what you most want checked (risky parts, assumptions). -->
 
-<!-- What you did not run or could not confirm, and why. Write "None" if everything was checked. -->
+## Decisions
+
+<!-- Choices a reviewer might question, with the alternative you did not take and why.
+     Delete this section if there are none. -->
+
+## Verification
+
+- Verified: <!-- What you ran and what it showed. -->
+- Not verified: <!-- What you did not run or could not confirm, and why. "None" if all checked. -->
+
+## Follow-ups
+
+<!-- Review findings or work deliberately left for later. Delete this section if there are none. -->
