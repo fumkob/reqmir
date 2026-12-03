@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh pr view *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr list *)"
+    ]
+  },
+  "sandbox": {
+    "excludedCommands": ["make *", "swift *", "xcodebuild *", "xcrun *"]
+  }
+}
