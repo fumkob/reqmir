@@ -5,8 +5,9 @@ included:
   - Tests
   - App
 
-# Only SwiftLint's default rules are on. Add opt-in rules one by one when the code calls for them;
-# skip layout rules (indentation, wrapping, spacing, import order), which swift-format owns.
+# SwiftLint's default rules, plus the opt-in and custom rules below that hold for any code.
+# Add rules that depend on design decisions together with the code that needs them; skip layout
+# rules (indentation, wrapping, spacing, import order), which swift-format owns.
 disabled_rules:
   # swift-format adds trailing commas to multi-line collections (multiElementCollectionTrailingCommas).
   - trailing_comma
@@ -15,3 +16,26 @@ disabled_rules:
 line_length:
   warning: 100
   ignores_urls: true
+
+# ReqmirKit runs inside other people's apps, where a crash takes their app down with it.
+opt_in_rules:
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+
+custom_rules:
+  no_console_output_in_sources:
+    included: "(^|/)Sources/"
+    regex: '(?<![\w.])(Swift\.)?(print|debugPrint|dump|NSLog)\s*\('
+    match_kinds:
+      - identifier
+    message: "Log through os.Logger instead; this writes to the target app's console"
+    severity: error
+  # Keeps rules from being switched off quietly to get a change through the gate. SwiftLint reads
+  # the text after " - " in a command as a comment, e.g.
+  # `// swiftlint:disable:next force_unwrapping - URL literal checked by a test`.
+  swiftlint_disable_needs_reason:
+    regex: 'swiftlint:disable(:next|:this|:previous)?(?![^\n]* - \S)'
+    match_kinds:
+      - comment
+    message: "Give a reason after ' - ' when disabling a SwiftLint rule"
+    severity: error
