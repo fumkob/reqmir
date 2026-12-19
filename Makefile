@@ -45,9 +45,12 @@ build: build-app ## Build the Swift package and the Mac app
 	swift build
 
 # Signing is off so that the build works without a development team, both here and on CI.
-build-app: ## Build the Mac app without code signing
+# The app target also sets SWIFT_TREAT_WARNINGS_AS_ERRORS. Passing it here keeps CI failing on
+# warnings even if that setting is lost in a later edit made in Xcode.
+build-app: ## Build the Mac app without code signing; warnings fail the build
 	xcodebuild build -quiet -project App/Reqmir.xcodeproj -scheme Reqmir \
-		-destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO
+		-destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO \
+		SWIFT_TREAT_WARNINGS_AS_ERRORS=YES
 
 test: ## Run the package tests on macOS
 	swift test

@@ -20,3 +20,9 @@ let package = Package(
     ],
     swiftLanguageModes: [.v6]
 )
+
+// SwiftPM ignores warning settings when the package is a remote dependency, so apps that fetch
+// ReqmirKit from its URL do not inherit these errors.
+for target in package.targets {
+    target.swiftSettings = (target.swiftSettings ?? []) + [.treatAllWarnings(as: .error)]
+}
