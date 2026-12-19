@@ -34,7 +34,7 @@ custom_rules:
   # the text after " - " in a command as a comment, e.g.
   # `// swiftlint:disable:next force_unwrapping - URL literal checked by a test`.
   swiftlint_disable_needs_reason:
-    regex: 'swiftlint:disable(:next|:this|:previous)?(?![^\n]* - \S)'
+    regex: 'swiftlint:disable(?![^\n]* - \S)'
     match_kinds:
       - comment
     message: "Give a reason after ' - ' when disabling a SwiftLint rule"
